@@ -1,0 +1,7 @@
+.subckt HalfBridge IN D P S Gnd params: dt=100n
+Bh logic_hs 0 V=(V(IN) > 0.5) && (delay(V(IN), {dt}) > 0.5) ? 1 : 0
+Bl logic_ls 0 V=(V(IN) < 0.5) && (delay(V(IN), -{dt}) < 0.5) ? 1 : 0
+S1 D P logic_hs 0 MySw
+S2 P S logic_ls 0 MySw
+.model MySw SW(Ron=0.01 Roff=10Meg Vt=0.5)
+.ends HalfBridge
